@@ -13,16 +13,19 @@ function App() {
     setResult(null);
 
     try {
-      const response = await fetch("http://localhost:3000/api/review", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `${import.meta.env.VITE_BASE_URL}/api/review`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            code,
+            language,
+          }),
         },
-        body: JSON.stringify({
-          code,
-          language,
-        }),
-      });
+      );
       const data = await response.json();
       console.log(data);
       const text = data.content[0].text;
